@@ -41,7 +41,50 @@ class Program
         }
         Console.WriteLine(new string('-', 62));
     }
-    static void Main()
+    
+        // Көпіршікті сұрыптау: топ нөмірі бойынша өсу ретімен
+    static void BubbleSort(STUDENT[] students)
+    {
+        for (int i = 0; i < students.Length - 1; i++)
+        {
+            for (int j = 0; j < students.Length - 1 - i; j++)
+            {
+                if (students[j].Group > students[j + 1].Group)
+                {
+                    STUDENT temp = students[j];
+                    students[j] = students[j + 1];
+                    students[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    // Кем дегенде бір 2 бағасы бар студенттерді іздеу
+    static void SearchTwos(STUDENT[] students)
+    {
+        bool found = false;
+        Console.WriteLine("Кем дегенде бір 2 бағасы бар студенттер:");
+        for (int i = 0; i < students.Length; i++)
+        {
+            bool hasTwo = false;
+            for (int k = 0; k < students[i].Grades.Length; k++)
+            {
+                if (students[i].Grades[k] == 2)
+                {
+                    hasTwo = true;
+                    break;
+                }
+            }
+            if (hasTwo)
+            {
+                Console.WriteLine($"{students[i].FullName}, топ: {students[i].Group}");
+                found = true;
+            }
+        }
+        if (!found)
+            Console.WriteLine("табылмады");
+    }
+        static void Main()
     {
         Console.OutputEncoding = Encoding.UTF8; // қазақ әріптері үшін
         Console.InputEncoding = Encoding.UTF8;
@@ -63,5 +106,13 @@ class Program
         Console.WriteLine();
         Console.WriteLine("Енгізілген жазбалар:");
         PrintTable(students);
+
+                BubbleSort(students);
+        Console.WriteLine();
+        Console.WriteLine("Топ нөмірі бойынша сұрыпталған кесте:");
+        PrintTable(students);
+
+        Console.WriteLine();
+        SearchTwos(students);
     }
 }
